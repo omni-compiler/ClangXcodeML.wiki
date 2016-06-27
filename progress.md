@@ -3,7 +3,7 @@ XcodeML文書をC++ソースコードに変換するプログラムを実装中�
 ```
 $ git clone -b hnagamin-20160623-XcodeMlType-shared_ptr https://github.com/omni-compiler/ClangXcodeML.git
 $ cd ClangXcodeML/XcodeMLtoCXX
-$ make XcodeMLtoCXX
+$ make
 ```
 
 現在対応している文法要素は次の通りである。
