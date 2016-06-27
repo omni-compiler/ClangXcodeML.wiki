@@ -1,7 +1,12 @@
 # XcodeMLtoCXXの実装 (2016/06/27)
-XcodeML文書をC++ソースコードに変換するプログラムを実装中である。
-現在対応している文法要素は次の通りである。
+XcodeML文書をC++ソースコードに変換するプログラムを実装中である。現在次のコマンドによってコンパイルできる。
+```
+$ git clone -b hnagamin-20160623-XcodeMlType-shared_ptr https://github.com/omni-compiler/ClangXcodeML.git
+$ cd ClangXcodeML/XcodeMLtoCXX
+$ make XcodeMLtoCXX
+```
 
+現在対応している文法要素は次の通りである。
 * 関数定義
 * ローカル変数宣言
 * 式文
