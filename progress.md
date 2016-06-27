@@ -1,0 +1,583 @@
+# XcodeMLtoCXXの実装 (2016/06/27)
+XcodeML文書をC++ソースコードに変換するプログラムを実装中である。
+現在対応している文法要素は次の通りである。
+
+* 関数定義
+* ローカル変数宣言
+* 式文
+* 式
+  * 整数, 文字列リテラル
+  * 変数
+  * 単項演算(負数, sizeof, 論理否定, ビット否定)
+  * 二項演算(加減乗除算, 剰余, 代入)
+  * 三項演算
+  * 関数呼び出し
+  * this
+
+例えば次のようなコードは、
+```
+void f(int i, int j) {
+  int x = 42;
+  int y = (-i + x) * j;
+  bool cond = !0;
+  const char* str = "some string";
+  x = (i + j) ? x : y;
+  f(x, x);
+}
+```
+CtoXcodeMLとXcodeMLtoCXXにより次のように変形される。
+```
+void f(int i, int j)
+{
+int x = 42;
+int y = ((-(i) + x) * j);
+bool cond = !(0);
+char* str = "some string";
+(x = (i + j) ? x : y);
+f(x,x);
+}
+```
+対応していないXcodeML要素はただ単に無視される(if文を含むコードを変形してみよ)。
+
+# fullName属性の実装 (2016/03/22)
+name要素にfullName属性を追加する処理を実装した。
+fullName属性は、関数およびメンバー関数のqualified nameを表す。
+
+次のコードを
+```
+class A {
+  void f(int x, int y);
+  int operator* () { return 42; }
+};
+
+void A::f(int x, int y) {
+};
+```
+次のように変換する。
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<XcodeProgram source="/home/hnagamin/Documents/ClangXcodeML/src/class.cc" language="C" time="2016-03-22 20:07:11">
+  <typeTable>
+    <name type="int">x</name>
+    <name type="int">y</name>
+    <classType type="Class0">
+      <name>A</name>
+      <symbols>
+        <id type="Function0" sclass="extern_def" access="private">
+          <name>f</name>
+        </id>
+        <id type="Function1" sclass="extern_def" access="private"/>
+      </symbols>
+    </classType>
+    <functionType type="Function0" return_type="void">
+      <params>
+        <name type="int">x</name>
+        <name type="int">y</name>
+      </params>
+    </functionType>
+    <functionType type="Function1" return_type="int">
+      <params/>
+    </functionType>
+  </typeTable>
+  <globalSymbols/>
+  <globalDeclarations>
+    <Decl_CXXRecord type="Class0"/>
+    <functionDecl>
+      <name fullName="A::f">f</name>
+    </functionDecl>
+    <functionDefinition>
+      <operator fullName="A::operator*">pointerRef</operator>
+      <symbols/>
+      <params/>
+      <body>
+        <compoundStatement>
+          <symbols/>
+          <declarations/>
+          <body>
+            <returnStatement>
+              <intConstant type="int">42</intConstant>
+            </returnStatement>
+          </body>
+        </compoundStatement>
+      </body>
+    </functionDefinition>
+    <functionDefinition>
+      <NestedNameSpecifier_TypeSpec/>
+      <name fullName="A::f">f</name>
+      <symbols>
+        <id type="int" sclass="param">
+          <name>x</name>
+        </id>
+        <id type="int" sclass="param">
+          <name>y</name>
+        </id>
+      </symbols>
+      <params>
+        <name type="int">x</name>
+        <name type="int">y</name>
+      </params>
+      <body>
+        <compoundStatement>
+          <symbols/>
+          <declarations/>
+        </compoundStatement>
+      </body>
+    </functionDefinition>
+  </globalDeclarations>
+</XcodeProgram>
+```
+
+## 課題
+無名名前空間(unnamed namespace)は"(anonymous namespace)"、無名クラスは"(anonymous class)"として処理される。
+このような場合のfullName属性の仕様をまず考える必要がある。
+
+# アクセス指定子の実装 (2016/02/26)
+* クラス派生時の基本クラスのアクセス指定
+* クラスメンバのアクセス指定
+をtypeTable中で表示する処理を実装した。
+次のコードを
+```
+class A {
+  int x, y;
+public:
+  int getX() { return x; }
+  int getY();
+protected:
+};
+
+int A::getY() { return y; }
+
+class B {};
+
+class C : virtual public A, public B {
+public:
+  int getSum(int z) { return getX() + getY() + z; }
+};
+```
+次のように変換する。
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<XcodeProgram source="/home/hnagamin/Documents/ClangXcodeML/src/class.cc" language="C" time="2016-02-26 18:23:46">
+  <typeTable>
+    <pointerType type="Pointer0" ref="Class0"/>
+    <pointerType type="Pointer1" ref="Class2"/>
+    <pointerType type="Pointer2" ref="int"/>
+    <classType type="Class0">
+      <name>A</name>
+      <symbols>
+        <id type="int" access="private">
+          <name>x</name>
+        </id>
+        <id type="int" access="private">
+          <name>y</name>
+        </id>
+        <id type="Function0" sclass="extern_def" access="public">
+          <name>getX</name>
+        </id>
+        <id type="Function0" sclass="extern_def" access="public">
+          <name>getY</name>
+        </id>
+      </symbols>
+    </classType>
+    <classType type="Class1">
+      <name>B</name>
+      <symbols/>
+    </classType>
+    <classType type="Class2">
+      <name>C</name>
+      <inheritedFrom>
+        <typeName ref="Class0" access="public" is_virtual="1"/>
+        <typeName ref="Class1" access="public"/>
+      </inheritedFrom>
+      <symbols>
+        <id type="Function1" sclass="extern_def" access="public">
+          <name>getSum</name>
+        </id>
+      </symbols>
+    </classType>
+    <functionType type="Function0" return_type="int">
+      <params/>
+    </functionType>
+    <functionType type="Function1" return_type="int">
+      <params>
+        <name type="int">z</name>
+      </params>
+    </functionType>
+  </typeTable>
+  <globalSymbols/>
+  <globalDeclarations>
+    <Decl_CXXRecord>
+      <id type="int">
+        <name>x</name>
+      </id>
+      <id type="int">
+        <name>y</name>
+      </id>
+      <functionDefinition>
+        <name>getX</name>
+        <symbols/>
+        <params/>
+        <body>
+          <compoundStatement>
+            <symbols/>
+            <declarations/>
+            <body>
+              <returnStatement>
+                <memberRef type="int" member="x">
+                  <Stmt_CXXThisExprClass/>
+                </memberRef>
+              </returnStatement>
+            </body>
+          </compoundStatement>
+        </body>
+      </functionDefinition>
+      <functionDecl>
+        <name>getY</name>
+      </functionDecl>
+    </Decl_CXXRecord>
+    <functionDefinition>
+      <NestedNameSpecifier_TypeSpec/>
+      <name>getY</name>
+      <symbols/>
+      <params/>
+      <body>
+        <compoundStatement>
+          <symbols/>
+          <declarations/>
+          <body>
+            <returnStatement>
+              <memberRef type="int" member="y">
+                <Stmt_CXXThisExprClass/>
+              </memberRef>
+            </returnStatement>
+          </body>
+        </compoundStatement>
+      </body>
+    </functionDefinition>
+    <Decl_CXXRecord/>
+    <Decl_CXXRecord>
+      <inheritedFrom>
+        <typeName ref="Class0"/>
+        <typeName ref="Class1"/>
+      </inheritedFrom>
+      <functionDefinition>
+        <name>getSum</name>
+        <symbols>
+          <id type="int" sclass="param">
+            <name>z</name>
+          </id>
+        </symbols>
+        <params>
+          <name type="int">z</name>
+        </params>
+        <body>
+          <compoundStatement>
+            <symbols/>
+            <declarations/>
+            <body>
+              <returnStatement>
+                <plusExpr type="int">
+                  <plusExpr type="int">
+                    <Stmt_CXXMemberCallExprClass>
+                      <memberRef type="_bound_member_function_type_" member="getX">
+                        <Stmt_CXXThisExprClass/>
+                      </memberRef>
+                    </Stmt_CXXMemberCallExprClass>
+                    <Stmt_CXXMemberCallExprClass>
+                      <memberRef type="_bound_member_function_type_" member="getY">
+                        <Stmt_CXXThisExprClass/>
+                      </memberRef>
+                    </Stmt_CXXMemberCallExprClass>
+                  </plusExpr>
+                  <Var type="int" scope="param">z</Var>
+                </plusExpr>
+              </returnStatement>
+            </body>
+          </compoundStatement>
+        </body>
+      </functionDefinition>
+    </Decl_CXXRecord>
+  </globalDeclarations>
+</XcodeProgram>
+```
+
+
+
+# 初期化子リストの実装 (2016/02/18)
+初期化子リストをfunctionDefinition要素中に表示する処理を実装した。
+次のコードを
+```
+class A {
+  int x, y, z;
+  A(int a): x(a * a), y(a + a), z(0) {}
+};
+```
+次のように変換する。
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<XcodeProgram source="/home/hnagamin/Documents/ClangXcodeML/src/initializer_list.cpp" language="C" time="2016-02-24 18:28:11">
+  <typeTable>
+    <pointerType type="Pointer0" ref="int"/>
+    <classType type="Class0">
+      <symbols>
+        <id type="int">
+          <name>x</name>
+        </id>
+        <id type="int">
+          <name>y</name>
+        </id>
+        <id type="int">
+          <name>z</name>
+        </id>
+        <id type="Function0" sclass="extern_def"/>
+      </symbols>
+    </classType>
+    <functionType type="Function0" return_type="void">
+      <params>
+        <name type="int">a</name>
+      </params>
+    </functionType>
+  </typeTable>
+  <globalSymbols/>
+  <globalDeclarations>
+    <Decl_CXXRecord>
+      <id access="private" type="int">
+        <name>x</name>
+      </id>
+      <id access="private" type="int">
+        <name>y</name>
+      </id>
+      <id access="private" type="int">
+        <name>z</name>
+      </id>
+      <functionDefinition access="private">
+        <constructor/>
+        <symbols>
+          <id type="int" sclass="param">
+            <name>a</name>
+          </id>
+        </symbols>
+        <params>
+          <name type="int">a</name>
+        </params>
+        <constructorInitializerList>
+          <constructorInitializer>
+            <mulExpr type="int">
+              <Var type="int" scope="param">a</Var>
+              <Var type="int" scope="param">a</Var>
+            </mulExpr>
+          </constructorInitializer>
+          <constructorInitializer>
+            <plusExpr type="int">
+              <Var type="int" scope="param">a</Var>
+              <Var type="int" scope="param">a</Var>
+            </plusExpr>
+          </constructorInitializer>
+          <constructorInitializer>
+            <intConstant type="int">0</intConstant>
+          </constructorInitializer>
+        </constructorInitializerList>
+        <body>
+          <compoundStatement>
+            <symbols/>
+            <declarations/>
+          </compoundStatement>
+        </body>
+      </functionDefinition>
+    </Decl_CXXRecord>
+  </globalDeclarations>
+</XcodeProgram>
+```
+
+## 課題
+初期化子リストの各メンバ名をどう表示するか考える必要がある。
+```
+<constructorInitializer>
+  <name>x</name>
+  <body>
+    <mulExpr type="int">
+      <Var type="int" scope="param">a</Var>
+      <Var type="int" scope="param">a</Var>
+    </mulExpr>
+  </body>
+</constructorInitializer>
+```
+などとしても良いかもしれない。
+
+# 演算子オーバーロードの実装 (2016/02/18)
+5.3 functionDefinition要素 に従い演算子オーバーロードを扱う処理を実装した。
+次のコードを
+```
+class A {
+  int value;
+  public:
+  int operator*() {
+    return value;
+  }
+  A operator*(A other);
+};
+
+A operator*(int k, A x);
+```
+次のように変換する。
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<XcodeProgram source="/home/hnagamin/Documents/ClangXcodeML/src/operator.cc" language="C" time="2016-02-19 20:21:28">
+  <typeTable>
+    <pointerType type="Pointer0" ref="Class0"/>
+    <classType type="Class0">
+      <symbols>
+        <id type="int">
+          <name>value</name>
+        </id>
+        <id type="Function0" sclass="extern_def"/>
+        <id type="Function1" sclass="extern_def"/>
+      </symbols>
+    </classType>
+    <functionType type="Function0" return_type="int">
+      <params/>
+    </functionType>
+    <functionType type="Function1" return_type="Class0">
+      <params>
+        <name type="Class0">other</name>
+      </params>
+    </functionType>
+    <functionType type="Function2" return_type="Class0">
+      <params>
+        <name type="int">k</name>
+        <name type="Class0">x</name>
+      </params>
+    </functionType>
+  </typeTable>
+  <globalSymbols>
+    <id type="Function2" sclass="extern_def"/>
+  </globalSymbols>
+  <globalDeclarations>
+    <Decl_CXXRecord>
+      <id access="private" type="int">
+        <name>value</name>
+      </id>
+      <Decl_AccessSpec access="public"/>
+      <functionDefinition access="public">
+        <operator>pointerRef</operator>                 <!-- ここ -->
+        <symbols/>
+        <params/>
+        <body>
+          <compoundStatement>
+            <symbols/>
+            <declarations/>
+            <body>
+              <returnStatement>
+                <memberRef type="int" member="value">
+                  <Stmt_CXXThisExprClass/>
+                </memberRef>
+              </returnStatement>
+            </body>
+          </compoundStatement>
+        </body>
+      </functionDefinition>
+      <functionDecl access="public">
+        <operator>mulExpr</operator>
+      </functionDecl>
+    </Decl_CXXRecord>
+    <functionDecl>
+      <operator>mulExpr</operator>
+    </functionDecl>
+  </globalDeclarations>
+</XcodeProgram>
+```
+
+コミット 046250df55c52cce827efa98e6dfb942acc25dd9 を参照せよ。
+
+## 課題
+### ユーザー定義リテラル
+ユーザー定義リテラルはC++11で導入された機能である。これを用いると、例えば
+```
+for (int i : 10_times) {        // _timesというユーザー定義リテラルが使われている
+  std::cout << i << std::endl;
+}
+```
+[ユーザー定義リテラルで整数のRange-based for](https://gist.github.com/1995hnagamin/7358fe801de5d941f048)
+
+のようなコードを書くことができる。
+優先度が低いと判断したため実装しなかった。コミット 1b7cf0950d4a7f1703f5b1493a86edff4639eaea も参照せよ。
+
+### operator要素の内容
+5.3.1 operator要素 では以下の演算子名が定義されていない。()内に現在の実装における仮の演算子名を示す。
+* `->`      (arrowExpr)
+* `->*`     (arrowStarExpr)
+* `()`      (callExpr)
+* `[]`      (subScriptExpr)
+* 単項`*`   (pointerRef)
+* 単項`&`   (varAddr)
+* 単項`+`   (unaryPlusExpr)
+
+### キャスト演算子のオーバーロード
+5.3.1 operator要素 ではキャスト演算子に関する言及がない。
+functionDefinition要素の子要素として新たにcastOperator要素を定義することを提案する。
+
+### functionDecl要素の子要素
+5.5 functionDecl要素は子要素としてname要素だけをもつが、functionDefinition要素との対称性を考慮して
+operator要素、constructor要素、destructor要素も子要素にもてる方が良い。
+
+これらは例えば以下のコードで必要となる:
+```
+class Rational {
+  public:
+    Rational(int denom, int numer);                             // コンストラクタの宣言
+    ~Rational();                                                // デストラクタの宣言
+  private:
+    int denominator, numerator;
+};
+
+Rational operator*(const Rational &lhs, const Rational &rhs);   // 演算子オーバーロードの宣言
+```
+
+# inheritedFrom要素の実装 (2016/02/24)
+3.9.1 inheritedFrom要素 (C++) に従い実装した。
+typeTableとglobalDeclarationsの該当する場所に基本クラスの情報を出力する。
+virtual基本クラスのとき、値が"1"の`is_virtual`属性をもつ。
+派生時のアクセス指定子に基づく`access`属性をもつ。
+
+次のコードを
+```
+class A {};
+class B {};
+class C : virtual public A, public B {};
+```
+次のように変換する。
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<XcodeProgram source="/home/hnagamin/Documents/ClangXcodeML/src/inheritedFrom.cc" language="C" time="2016-02-24 20:41:30">
+  <typeTable>
+    <classType type="Class0">
+      <symbols/>
+    </classType>
+    <classType type="Class1">
+      <symbols/>
+    </classType>
+    <classType type="Class2">
+      <inheritedFrom>                       <!-- ここ -->
+        <typeName ref="Class0"/>
+        <typeName ref="Class1"/>
+      </inheritedFrom>
+      <symbols/>
+    </classType>
+  </typeTable>
+  <globalSymbols/>
+  <globalDeclarations>
+    <Decl_CXXRecord/>
+    <Decl_CXXRecord/>
+    <Decl_CXXRecord>
+      <inheritedFrom>                       <!-- ここ -->
+        <typeName ref="Class0" access="public" is_virtual="1"/>
+        <typeName ref="Class1" access="public"/>
+      </inheritedFrom>
+    </Decl_CXXRecord>
+  </globalDeclarations>
+</XcodeProgram>
+```
+
+次のコミットも参照せよ。
+* f30ef47486ea2d36fe6daf0a9bf50a78784b5e84
+* 74315e385fc6bfc47cecf4aa39f3861ec206644e
