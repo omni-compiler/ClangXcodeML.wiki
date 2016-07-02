@@ -1,3 +1,20 @@
+# XcodeMLtoCXXの実装 (2016/07/02)
+* for文
+* while文
+* do-while文
+* return文
+
+を扱う処理を実装した。
+
+また出力されるソースコードのインデントを整えるようにした。
+## コンパイル
+masterにマージされたのでブランチを指定する必要がなくなった。
+```
+$ git clone https://github.com/omni-compiler/ClangXcodeML.git
+$ cd ClangXcodeML/XcodeMLtoCXX
+$ make
+```
+
 # XcodeMLtoCXXの実装 (2016/06/27)
 XcodeML文書をC++ソースコードに変換するプログラムを実装中である。現在次のコマンドによってコンパイルできる。
 ```
