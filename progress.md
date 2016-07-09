@@ -1,15 +1,19 @@
 # チェックシートの作成 (2016/07/09)
 
 C++11 のコア言語 ( http://ezoeryou.github.io/cpp-book/C++11-Syntax-and-Feature.xhtml )
-の各部についての対応状況をチェックするためのシートを作成した。
- https://docs.google.com/spreadsheets/d/1kb-X9b-w5b4kvUL59yb7H5PS-NY-RmEpfZBx5ukvOEw
+の各部についての対応状況をチェックするためのシートを作成した。これは
+  https://github.com/omni-compiler/ClangXcodeML/milestone/3
+のマイルストーンの作業に対応する。
+このマイルストーンに対応する issue を 5 つ登録した。
+
+  https://docs.google.com/spreadsheets/d/1kb-X9b-w5b4kvUL59yb7H5PS-NY-RmEpfZBx5ukvOEw
 で閲覧可能（google アカウントを持っている人には個別に編集権限を付与することもできる）。
 
 現状では
-* 縦軸と横軸を作成
-* 列のうち、「XcodeML_CXX_1.1.docx (Mar 30, 2016) での状況」の列をひととおり記入
-* 残りの列は思いついた範囲で書き込んだのみなので未完成
-という状況。
+* 縦軸と横軸を作成（issue #15 に対応、すでに closed)
+* 列のうち、「XcodeML_CXX_1.1.docx (Mar 30, 2016) での状況」の列をひととおり記入(issue #16 に対応、すでに closed)
+* 残りの列は思いついた範囲で書き込んだのみなので未完成 (issue #17, #18, #19 に対応)
+というところまで。
 
 # XcodeMLtoCXXの実装 (2016/07/02)
 * for文
