@@ -6,7 +6,7 @@ C++11 のコア言語 ( http://ezoeryou.github.io/cpp-book/C++11-Syntax-and-Feat
 これは
   https://github.com/omni-compiler/ClangXcodeML/milestone/3
 のマイルストーンの作業に対応する。
-このマイルストーンに対応する issue を 5 つ登録した。
+このマイルストーンに対応する Issue を 5 つ登録した。
 
   https://docs.google.com/spreadsheets/d/1kb-X9b-w5b4kvUL59yb7H5PS-NY-RmEpfZBx5ukvOEw
 で閲覧可能（google アカウントを持っている人には個別に編集権限を付与することもできる）。
