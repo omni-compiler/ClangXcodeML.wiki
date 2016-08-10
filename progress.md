@@ -1,3 +1,17 @@
+# XcodeMLtoCXXの実装 (2016/08/10)
+
+https://github.com/omni-compiler/ClangXcodeML/tree/hnagamin-20160808-bugfix/type のブランチで下記作業中。
+* XcodeML の typeTable の情報を XcodeMLtoCXX の内部データ構造（C++ のクラス）として保持している部分について、 XcodeML での名前（type=属性に指定される名前）を用いずにデータ構造を構築しようとしていた（ポインタを張り巡らす構造にしようとしていた）のを根本的に見直し、素直に type 名を文字列のキーとして検索できる構造に修正中。
+* ただし、 <basicType> においては、 type 名は違うけれど実態としては同じ型（たとえば const int が複数の basicType になる）ということことがありえて、これを単純に上記の戦略で扱うと同じものに複数の名前がついている（が内部的には別々のものだとされてしまう）ので、逆変換時までそのような認識のままで大丈夫なのかどうか、少々不安は残る（おそらく大丈夫だが…）。
+* struct については XcodeML での type=属性 の名前ではなく、ソースコード上の tag 名があればその名前で復元できるように調整中。(tag 名の無い struct については XcodeML での名前をもとにして適当に発行した名前をつける。）
+
+# XMLschema の作業 (2016/08/10)
+
+https://github.com/omni-compiler/ClangXcodeML/commits/hnagamin-20160702-XMLSchema のブランチで下記作業中。
+* exprStatement, compoundStatement, ifStatement について追記。
+* ifStatement については、 C_Front 実装を確認する限りにおいては then 部と else 部を必ず compoundStatement で囲う実装になっているが、 forStatement や whileStatement はむしろ必ず囲わない実装になっているので、統一感がない。仕様では統一性を考えてどちらかにまとめたほうがいいのではないか。（もちろん compoundStatement で余分に囲うのは構わないとする）
+
+
 # XcodeMLtoCXXの実装 (2016/08/01)
 
 C の構造体をパースする部分について、
