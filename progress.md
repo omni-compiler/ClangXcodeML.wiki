@@ -9,6 +9,12 @@ const int f(int * const p) {
   const int * const r = q;
   return i;
 }
+
+void g() {
+  volatile int vi;
+  const volatile double cvd = 0;
+  int * const volatile cvpi = 0;
+}
 ```
 CtoXcodeMLとXcodeMLtoCXXにより次のように変形される。
 ```
@@ -18,6 +24,12 @@ int const  f(int * const p)
         int const * q = p;
         int const * const r = q;
         return i;
+}
+void  g()
+{
+        int volatile vi;
+        double const volatile cvd = 0;
+        int * const volatile cvpi = 0;
 }
 ```
 
