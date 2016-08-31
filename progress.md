@@ -1,3 +1,7 @@
+# XcodeML/C++ 仕様の拡張方針についての議論
+
+C++ の参照をどう表現するか、および template をどう表現するかについて、それぞれ [[reference]] と [[template]] のページに記載。
+
 # XcodeMLtoCXXの実装 (2016/08/31)
 CV修飾子を出力するようにした([#28](https://github.com/omni-compiler/ClangXcodeML/pull/28))。
 
