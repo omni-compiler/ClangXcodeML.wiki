@@ -1,3 +1,26 @@
+# XcodeMLtoCXXの実装 (2016/08/31)
+CV修飾子を出力するようにした([#28](https://github.com/omni-compiler/ClangXcodeML/pull/28))。
+
+例えば次のコードは、
+```
+const int f(int * const p) {
+  const int i = 0;
+  const int * q = p;
+  const int * const r = q;
+  return i;
+}
+```
+CtoXcodeMLとXcodeMLtoCXXにより次のように変形される。
+```
+int const  f(int * const p)
+{
+        int const i = 0;
+        int const * q = p;
+        int const * const r = q;
+        return i;
+}
+```
+
 # XcodeMLtoCXXの実装 (2016/08/24)
 型を表すクラス(`XcodeMl::Type`)の設計に難があったので修正を行った。
 * C++の型は階層構造をもつが、これをポインターによる参照で表現するのをやめデータ型識別名による参照で表現するようにした([#25](https://github.com/omni-compiler/ClangXcodeML/pull/25))。これにより[関数へのポインターを正しく扱えない問題(#14)](https://github.com/omni-compiler/ClangXcodeML/issues/14)が解消された。 ~~ただし、データ型識別名が現行仕様で厳密に定義されていない型がある(unnnamed namespace中で定義されたクラスなど)ので、将来仕様を定めるなど対応をとる必要がある。~~
