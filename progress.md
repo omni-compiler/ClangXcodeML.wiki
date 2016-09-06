@@ -2,6 +2,8 @@
 
 XcodeML/Cのname要素との整合性を保ったままXcodeML/C++で名前解決の仕組みを扱う方法について議論した。[[nnsTable]]のページに記載。
 
+[[template]] のページに「typeTable と nnsTable の入れ子構造」の節を追記。
+
 # XcodeML/C++ 仕様の拡張方針についての議論 (2016/08/31)
 
 C++ の参照をどう表現するか、および template をどう表現するかについて、それぞれ [[reference]] と [[template]] のページに記載。
