@@ -1,10 +1,9 @@
 # XcodeML/C++ 仕様の拡張方針についての議論 (2016/09/06)
 
-XcodeML/Cのname要素との整合性を保ったままXcodeML/C++で名前解決の仕組みを扱う方法について議論した。[[nnsTable]]のページに記載。
-
-[[template]] のページに「typeTable と nnsTable の入れ子構造」の節を追記。
-
-仕様書を google docs に配置し、2章を修正中。 https://docs.google.com/document/d/11GnZwwGS72cLGinPaBgV0YFS_QHG2ByC4RFtra_wI-k
+* XcodeML/Cのname要素との整合性を保ったままXcodeML/C++で名前解決の仕組みを扱う方法について議論した。[[nnsTable]]のページに記載。
+* [[template]] のページに「typeTable と nnsTable の入れ子構造」の節を追記。
+* 仕様書を google docs に配置し、2章を修正中。 https://docs.google.com/document/d/11GnZwwGS72cLGinPaBgV0YFS_QHG2ByC4RFtra_wI-k
+* template および nnsTable の仕様検討のたたき台のため、正変換ツールをいったん「Clang AST になるべくそのまま沿う形」で実装しなおし、 Clang AST からどのような情報を引き出せばよいのかについて試している。 CXXtoXML サブディレクトリ内で作業中。
 
 # XcodeML/C++ 仕様の拡張方針についての議論 (2016/08/31)
 
