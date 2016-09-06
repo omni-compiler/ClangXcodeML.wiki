@@ -10,6 +10,35 @@
 
 つまり、「template 宣言そのもの」と「実体化後の姿」の両方を XcodeML として表現し、逆変換時にも両方復元する。
 
+以下に復元後のC++ソースコードの例を示す。
+```
+template<typename T>
+T accumulate(const std::vector<T> & v) {
+  T sum(0);
+  for (int i = 0; i < v.size(); ++i) {
+    sum += v[i];
+  }
+  return sum;
+}
+
+__attribute__((weak))
+template<>
+int accumulate<int>(const std::vector<int> & v) {
+  int sum(0);
+  for (int i = 0; i < v.size(); ++i) {
+    sum += v[i];
+  }
+  return sum;
+}
+
+int main() {
+  std::vector<int> v = {1, 2, 3};
+  int sum = accumulate(v);
+  return 0;
+}
+```
+main内でaccumulateの実体化が行われたため、特殊化のコードが出力されている。
+
 ## typeTable や nnsTable の入れ子構造
 
 template では、パラメータとして型引数や非型引数をとることができて、これを用いた型や定数を宣言することができる。
