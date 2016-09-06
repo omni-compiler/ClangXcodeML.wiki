@@ -4,9 +4,12 @@ XcodeML/C++文書に現れる全てのname要素はnns属性をもつ。nns属�
 
 例えば、 `std::string::npos` はXcodeMLで `<name nns="Q1">npos</name>` と表し、nnsTable要素内に
 ```
+
+<nestedNameSpecifier nns="Q0">
+  <namespaceName nns="global">std</namespaceName>  
+</nestedNameSpecifier>
 <nestedNameSpecifier nns="Q1">
-  <namespaceName>std</namespaceName>
-  <className>string</className>
+  <className nns="Q0">string</className>
 </nestedNameSpecifier>
 ```
 という要素を出しておく。
