@@ -7,9 +7,9 @@
 [[meeting-minutes]] のページにあります。
 
 # 仕様書等
-* 仕様書 https://docs.google.com/document/d/11GnZwwGS72cLGinPaBgV0YFS_QHG2ByC4RFtra_wI-k はここで執筆中です。
-  (旧版は https://docs.google.com/document/d/1TON6jjAPf7eXAVmdLlUSS1fEBpasY1QnXERIHTFTNxc にあります)
-* 実装状況チェックリストは https://docs.google.com/spreadsheets/d/1kb-X9b-w5b4kvUL59yb7H5PS-NY-RmEpfZBx5ukvOEw にあります。
+* 仕様書（執筆作業中）: https://docs.google.com/document/d/11GnZwwGS72cLGinPaBgV0YFS_QHG2ByC4RFtra_wI-k
+* 仕様書（旧版、閲覧用）: https://docs.google.com/document/d/1TON6jjAPf7eXAVmdLlUSS1fEBpasY1QnXERIHTFTNxc
+* 実装状況チェックリスト: https://docs.google.com/spreadsheets/d/1kb-X9b-w5b4kvUL59yb7H5PS-NY-RmEpfZBx5ukvOEw
 
 # その他
 * C++の参照について [[reference]]
