@@ -7,11 +7,11 @@
 ## typeTable要素とデータ型定義要素
 - [ ] データ型定義要素
   - [ ] typeName要素
-  - [ ] basicType要素
-  - [ ] pointerType要素
-  - [ ] functionType要素
+  - [x] basicType要素
+  - [x] pointerType要素
+  - [x] functionType要素
     - [ ] is_inline属性
-  - [ ] arrayType要素
+  - [x] arrayType要素
     - [ ] arraySize要素
   - [ ] unionType要素
   - [ ] structType要素
