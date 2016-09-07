@@ -34,7 +34,7 @@
   - [ ] alignAs要素
 
 ## globalDeclarations要素とdeclarations要素
-- [ ] functionDefinition要素
+- [x] functionDefinition要素
   - [ ] is_gccExtension属性
   - [ ] operator要素
   - [ ] constructor要素
@@ -43,21 +43,21 @@
   - [ ] params要素
     - [ ] value要素
     - [ ] ellipsis要素
-- [ ] varDecl要素
+- [x] varDecl要素
 - [ ] functionDecl要素
 - [ ] usingDecl要素
 
 ## 文の要素
-- [ ] exprStatement要素
-- [ ] compoundStatement要素
+- [x] exprStatement要素
+- [x] compoundStatement要素
 - [ ] ifStatement要素
-- [ ] whileStatement要素
-- [ ] doStatement要素
-- [ ] forStatement要素
+- [x] whileStatement要素
+- [x] doStatement要素
+- [x] forStatement要素
 - [ ] rangeForStatement要素
 - [ ] breakStatement要素
 - [ ] continueStatement要素
-- [ ] returnStatement要素
+- [x] returnStatement要素
 - [ ] gotoStatement要素
   - [ ] 式(GCC拡張)
 - [ ] tryStatement要素
@@ -73,38 +73,38 @@
 
 ## 式の要素
 - [ ] 定数の要素
-  - [ ] intConstatnt要素
+  - [x] intConstatnt要素
   - [ ] longlongConstant要素
   - [ ] floatConstant要素
-  - [ ] stringConstant要素
-    - [ ] char型
+  - [x] stringConstant要素
+    - [x] char型
     - [ ] whar_t型
     - [ ] char16_t型
     - [ ] char32_t型
-  - [ ] moeConstant要素
-  - [ ] booleanConstant要素
-  - [ ] funcAddr
-- [ ] Var要素
-- [ ] varAddr要素
+  - [x] moeConstant要素
+  - [x] booleanConstant要素
+  - [ ] funcAddr要素
+- [x] Var要素
+- [x] varAddr要素
 - [ ] arrayAddr要素
-- [ ] pointerRef要素
+- [x] pointerRef要素
 - [ ] arrayRef要素
-- [ ] memberRef要素
-- [ ] memberAddr要素
+- [x] memberRef要素
+- [x] memberAddr要素
 - [ ] memberArrayRef要素
 - [ ] memberArrayAddr要素
-- [ ] memberPointer要素
-- [ ] compoundValue要素
+- [x] memberPointer要素
+- [x] compoundValue要素
 - [ ] compoundValueAddr要素
-- [ ] thisExpr要素
-- [ ] assignExpr要素
+- [x] thisExpr要素
+- [x] assignExpr要素
   - [ ] is_userDefined属性
 - [ ] 二項演算式の要素
-  - [ ] plusExpr
-  - [ ] minusExpr
-  - [ ] mulExpr
-  - [ ] divExpr
-  - [ ] modExpr
+  - [x] plusExpr
+  - [x] minusExpr
+  - [x] mulExpr
+  - [x] divExpr
+  - [x] modExpr
   - [ ] LshiftExpr
   - [ ] RshiftExpr
   - [ ] bitAndExpr
@@ -129,16 +129,16 @@
   - [ ] logAndExpr
   - [ ] logOrExpr
 - 単項演算式の要素
-  - [ ] unaryMinusExpr
-  - [ ] bitNorExpr
-  - [ ] logNotExpr
+  - [x] unaryMinusExpr
+  - [x] bitNotExpr
+  - [x] logNotExpr
   - [ ] sizeOfExpr
   - [ ] alignOfExpr
   - [ ] typeidExpe
   - [ ] gccAlignOfExpr
   - [ ] gccLabelAddr
-- [ ] functionCallExpr要素
-  - [ ] arguments要素
+- [x] functionCallExpr要素
+  - [x] arguments要素
 - [ ] commaExpr要素
 - [ ] postIncrExpr要素
 - [ ] postDecrExpr要素
@@ -150,7 +150,7 @@
 - [ ] dynamicCast要素
 - [ ] constCast要素
 - [ ] reinterpretCast要素
-- [ ] condExpr要素
+- [x] condExpr要素
   - [ ] GNU拡張
 - [ ] gccCompoundExpr要素
 - [ ] newExpr要素
