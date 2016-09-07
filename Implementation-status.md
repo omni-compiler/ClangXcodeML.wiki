@@ -1,0 +1,42 @@
+# XcodeMLtoCXX
+- [ ] name要素
+- [ ] value要素
+- [ ] データ型定義要素
+  - [ ] typeName要素
+  - [ ] basicType要素
+  - [ ] pointerType要素
+  - [ ] functionType要素
+    - [ ] is_inline属性
+  - [ ] arrayType要素
+    - [ ] arraySize要素
+  - [ ] unionType要素
+  - [ ] structType要素
+  - [ ] class要素
+    - [ ] inheritedFrom要素
+  - [ ] enumType要素
+- [ ] id要素
+  - [ ] sclass属性
+  - [ ] fspec属性
+  - [ ] type属性
+  - [ ] bit_field属性
+  - [ ] align_as属性
+  - [ ] is_gccThread属性
+  - [ ] is_gccExtension属性
+  - [ ] name要素
+  - [ ] value要素
+  - [ ] bitField要素
+  - [ ] alignAs要素
+- [ ] functionDefinition要素
+  - [ ] is_gccExtension属性
+  - [ ] operator要素
+  - [ ] constructor要素
+    - [ ] is_explicit属性
+  - [ ] destructor要素
+  - [ ] params要素
+    - [ ] value要素
+    - [ ] ellipsis要素
+- [ ] varDecl要素
+- [ ] functionDecl要素
+- [ ] usingDecl要素
+- [ ] expreStatement要素
+- [ ] compoundStatement要素
