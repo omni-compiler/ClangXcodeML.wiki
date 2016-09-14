@@ -2,6 +2,7 @@
 
 # 進捗状況
 [[progress]] のページに書いてあります。
+[[Implementation-status]]も参照してください。
 
 # 議事録
 [[meeting-minutes]] のページにあります。
