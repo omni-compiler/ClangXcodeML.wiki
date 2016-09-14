@@ -55,6 +55,7 @@ make check CTOXCODEML=C_Front CTOXCODEMLFLAGS=
 * 関数宣言で引数の順番が変わるのを修正([e0468cc4](https://github.com/omni-compiler/ClangXcodeML/commit/e0468cc48c35d03fa000517c8fb7be40da94aaba))
 * 無名引数を使ったコードに対してC_Frontが出力したXcodeML文書をXcodeMLtoCXXに入力すると異常終了するのを修正([991ecd8c](https://github.com/omni-compiler/ClangXcodeML/commit/991ecd8ce432d1f86882668ebd6bee880d0e4180))
 * C_Frontの関数宣言を扱うとき、関数本体が`{}`で囲まれていなかったのを修正([c2bc9a10](https://github.com/omni-compiler/ClangXcodeML/commit/c2bc9a101c75cda9910f7b2434d9d88219600303))
+* 関数ポインターを返す関数宣言の修正。コミットメッセージ参照。([4c575d96](https://github.com/omni-compiler/ClangXcodeML/commit/4c575d9633f78bb9a806cdb9f964c7512042ae2b))
 
 # XcodeML/C++ 仕様の拡張方針についての議論 (2016/09/06)
 
