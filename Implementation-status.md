@@ -14,7 +14,7 @@
   - [x] arrayType要素
     - [ ] arraySize要素
   - [ ] unionType要素
-  - [ ] structType要素
+  - [x] structType要素
   - [ ] class要素
     - [ ] inheritedFrom要素
   - [ ] enumType要素
@@ -44,7 +44,7 @@
     - [ ] value要素
     - [ ] ellipsis要素
 - [x] varDecl要素
-- [ ] functionDecl要素
+- [x] functionDecl要素
 - [ ] usingDecl要素
 
 ## 文の要素
