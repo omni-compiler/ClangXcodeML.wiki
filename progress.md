@@ -1,3 +1,61 @@
+# XcodeMLtoCXXの実装 (2016/09/15)
+Pull Request [#32](https://github.com/omni-compiler/ClangXcodeML/pull/32)、[#34](https://github.com/omni-compiler/ClangXcodeML/pull/34)、および[開発ブランチ](https://github.com/omni-compiler/ClangXcodeML/tree/hnagamin-20160913-lifetime)から。
+* array_size属性に対応。[multi_dim_array.src.cpp](https://github.com/omni-compiler/ClangXcodeML/blob/a9e90ceda9a5c3941ce04041b7bb8ecf3203339f/XcodeMLtoCXX/tests/Compilability/multi_dim_array.src.cpp)に対して以下のように出力する。
+```
+int b[1][2][3][4][5];
+```
+* 配列型のconst, volatile属性に対応。[array_cv.src.c](https://github.com/omni-compiler/ClangXcodeML/blob/16e4f9e7a627596e3d280cbc26be07707d32912c/XcodeMLtoCXX/tests/Compilability/array_cv.src.c)に対して以下のように出力する。
+```
+void f(int const a[const 10], double b[const volatile 20]){
+{
+}
+}
+```
+* (Cの)構造体に対応。[struct_type.src.cpp](https://github.com/omni-compiler/ClangXcodeML/blob/16e4f9e7a627596e3d280cbc26be07707d32912c/XcodeMLtoCXX/tests/Compilability/struct_type.src.cpp)に対して以下のように出力する。
+```
+struct A{
+int i;
+};
+struct B{
+double d;
+int i;
+};
+struct C{
+char * pc;
+double d;
+int i;
+};
+```
+
+* ビットフィールドに対応。[bitfield.src.c](https://github.com/omni-compiler/ClangXcodeML/blob/16e4f9e7a627596e3d280cbc26be07707d32912c/XcodeMLtoCXX/tests/Compilability/bitfield.src.c)に対して
+```
+struct A{
+unsigned int a : 3;
+unsigned int b : 10;
+unsigned int  : 5;
+unsigned int c : 10;
+unsigned int  : 0;
+double g;
+int d : 15;
+int e : 17;
+int f : 20;
+int h : 4;
+};
+```
+* CtoXcodeMLの`unsigned_int`データ型識別名に対応。出力例略。
+* C_Frontでのテストに対応([08eb2f2d](https://github.com/omni-compiler/ClangXcodeML/commit/08eb2f2d6cbeff804f2ce21161aafa4def598fcb))。以下のコマンドで実行できる。
+```
+cd XcodeMLtoCXX/
+make check CTOXCODEML=C_Front CTOXCODEMLFLAGS=
+```
+
+## 不具合修正
+* 基本型のデータ型識別名(`long_long`など)をそのままC++ソースコードとして出力するのを修正 ([#32](https://github.com/omni-compiler/ClangXcodeML/pull/32))
+* arrayType要素がelemTypeよりも先に定義されていた場合に異常終了するのを修正([#33](https://github.com/omni-compiler/ClangXcodeML/pull/33))
+* 関数宣言で引数の順番が変わるのを修正([e0468cc4](https://github.com/omni-compiler/ClangXcodeML/commit/e0468cc48c35d03fa000517c8fb7be40da94aaba))
+* 無名引数を使ったコードに対してC_Frontが出力したXcodeML文書をXcodeMLtoCXXに入力すると異常終了するのを修正([991ecd8c](https://github.com/omni-compiler/ClangXcodeML/commit/991ecd8ce432d1f86882668ebd6bee880d0e4180))
+* C_Frontの関数宣言を扱うとき、関数本体が`{}`で囲まれていなかったのを修正([c2bc9a10](https://github.com/omni-compiler/ClangXcodeML/commit/c2bc9a101c75cda9910f7b2434d9d88219600303))
+
 # XcodeML/C++ 仕様の拡張方針についての議論 (2016/09/06)
 
 * XcodeML/Cのname要素との整合性を保ったままXcodeML/C++で名前解決の仕組みを扱う方法について議論した。[[nnsTable]]のページに記載。
