@@ -24,7 +24,7 @@
   - [ ] sclass属性
   - [ ] fspec属性
   - [ ] type属性
-  - [ ] bit_field属性
+  - [x] bit_field属性
   - [ ] align_as属性
   - [ ] is_gccThread属性
   - [ ] is_gccExtension属性
@@ -40,7 +40,7 @@
   - [ ] constructor要素
     - [ ] is_explicit属性
   - [ ] destructor要素
-  - [ ] params要素
+  - [x] params要素
     - [ ] value要素
     - [ ] ellipsis要素
 - [x] varDecl要素
@@ -132,7 +132,7 @@
   - [x] unaryMinusExpr
   - [x] bitNotExpr
   - [x] logNotExpr
-  - [ ] sizeOfExpr
+  - [x] sizeOfExpr
   - [ ] alignOfExpr
   - [ ] typeidExpe
   - [ ] gccAlignOfExpr
