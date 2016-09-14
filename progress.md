@@ -1,4 +1,4 @@
-# XcodeMLtoCXXの実装 (2016/09/15)
+# XcodeMLtoCXXの実装 (2016/09/14)
 Pull Request [#32](https://github.com/omni-compiler/ClangXcodeML/pull/32)、[#34](https://github.com/omni-compiler/ClangXcodeML/pull/34)、および[開発ブランチ](https://github.com/omni-compiler/ClangXcodeML/tree/hnagamin-20160913-lifetime)から。
 * array_size属性に対応。[multi_dim_array.src.cpp](https://github.com/omni-compiler/ClangXcodeML/blob/a9e90ceda9a5c3941ce04041b7bb8ecf3203339f/XcodeMLtoCXX/tests/Compilability/multi_dim_array.src.cpp)に対して以下のように出力する。
 ```
