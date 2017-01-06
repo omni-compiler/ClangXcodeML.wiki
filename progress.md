@@ -1,3 +1,31 @@
+# CXXtoXMLの実装(2017/01/06)
+## CXXtoXMLのビルド方法
+```
+cd CXXtoXML
+make
+```
+## comment要素
+ある種のコメントに対してcomment要素を出力するようにした。入出力例は[PR #40](https://github.com/omni-compiler/ClangXcodeML/pull/40)を参照せよ。
+
+## CXXtoXMLの改良
+もっと多くの情報を出力するようにした。([PR #40](https://github.com/omni-compiler/ClangXcodeML/pull/40))
+* access属性 アクセス指定を表現する。(bf851b7)
+* clangCastKind属性 キャスト式の種類を表現する。(2d3b530)
+* clangNestedNameSpecifier要素 nested-name-specifier(`A::B::x`の`A::B::`)を表現する。(d550e98)
+* class属性 文法要素の種類を表現する。(388a4ce)
+* decimalNotation属性 整数リテラル式について、その十進表現を文字列としてもつ。(9bdf273)
+* has_init属性 変数宣言が初期化子をもっているかどうかを表現する。(94f79d6)
+* is_const属性 メンバー関数のconst性を表現する。(e246ef2)
+* is_static属性 メンバー関数のstatic性を表現する。(e246ef2)
+* is_virtual属性 メンバー関数のvirtual性を表現する。(e246ef2)
+* token属性 整数リテラル式について、そのソースコードにおける表現を文字列としてもつ。(2ec73c0)
+* valueCategory属性 式のvalue categoryを表現する。(e36268e)
+* xcodemlType属性 式がもつ型のXcodeMLにおける名前(データ型識別名)を表現する。(8d96db6)
+
+## XSLT
+CXXtoXMLの出力するXML文書をXcodeML/C++の形式に近付けるためにXSLTを書いていた。([PR #40](https://github.com/omni-compiler/ClangXcodeML/pull/40))
+
+
 # XcodeMLtoCXXの実装 (2016/09/14)
 Pull Request [#32](https://github.com/omni-compiler/ClangXcodeML/pull/32)、[#34](https://github.com/omni-compiler/ClangXcodeML/pull/34)、および[開発ブランチ](https://github.com/omni-compiler/ClangXcodeML/tree/hnagamin-20160913-lifetime)から。
 * array_size属性に対応。[multi_dim_array.src.cpp](https://github.com/omni-compiler/ClangXcodeML/blob/a9e90ceda9a5c3941ce04041b7bb8ecf3203339f/XcodeMLtoCXX/tests/Compilability/multi_dim_array.src.cpp)に対して以下のように出力する。
