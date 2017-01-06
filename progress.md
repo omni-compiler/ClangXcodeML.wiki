@@ -5,10 +5,10 @@ cd CXXtoXML
 make
 ```
 ## comment要素
-ある種のコメントに対してcomment要素を出力するようにした。入出力例は[PR #40](https://github.com/omni-compiler/ClangXcodeML/pull/40)を参照せよ。
+ある種のコメントに対してcomment要素を出力するようにした。入出力例は[#40](https://github.com/omni-compiler/ClangXcodeML/pull/40)を参照せよ。
 
 ## CXXtoXMLの改良
-もっと多くの情報を出力するようにした。([PR #40](https://github.com/omni-compiler/ClangXcodeML/pull/40))
+もっと多くの情報を出力するようにした。([#40](https://github.com/omni-compiler/ClangXcodeML/pull/40))
 * access属性 アクセス指定を表現する。(bf851b7)
 * clangCastKind属性 キャスト式の種類を表現する。(2d3b530)
 * clangNestedNameSpecifier要素 nested-name-specifier(`A::B::x`の`A::B::`)を表現する。(d550e98)
@@ -23,7 +23,7 @@ make
 * xcodemlType属性 式がもつ型のXcodeMLにおける名前(データ型識別名)を表現する。(8d96db6)
 
 ## XSLT
-CXXtoXMLの出力するXML文書をXcodeML/C++の形式に近付けるためにXSLTを書いていた。([PR #40](https://github.com/omni-compiler/ClangXcodeML/pull/40))
+CXXtoXMLの出力するXML文書をXcodeML/C++の形式に近付けるためにXSLTを書いていた。([#40](https://github.com/omni-compiler/ClangXcodeML/pull/40))
 
 
 # XcodeMLtoCXXの実装 (2016/09/14)
