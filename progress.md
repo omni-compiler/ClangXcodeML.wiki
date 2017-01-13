@@ -1,5 +1,7 @@
-# CXXtoXMLのバグ修正(2017/01/13)
+# CXXtoXMLの実装(2017/01/13)
 ヌルポインタ参照することがあったので修正した。[#42](https://github.com/omni-compiler/ClangXcodeML/pull/42)
+
+また、commitはしていないが、現在pragmaを扱う処理を実装中である。 参照: [Issue #10](https://github.com/omni-compiler/ClangXcodeML/issues/10)
 
 # CXXtoXMLの実装(2017/01/06)
 ## CXXtoXMLのビルド方法
