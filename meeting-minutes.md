@@ -1,5 +1,14 @@
 ## 2017/01/13 ミーティング
-参加者:
+参加者: 佐藤, 李, 小山, 長嶺
+* アプリケーション評価用のC++テストコードの共有
+  * compatibility: C的なコード
+  * class: クラス宣言, virtual, friendなど
+  * derive: 継承
+  * member: クラスメンバー
+* 対応状況
+  * [XcodeML/C++項目別リスト](https://github.com/omni-compiler/ClangXcodeML/wiki/Implementation-status), [C++言語機能別リスト](https://docs.google.com/spreadsheets/d/1kb-X9b-w5b4kvUL59yb7H5PS-NY-RmEpfZBx5ukvOEw/edit#gid=0)
+  * 対応済: 継承(クラス宣言時の基本クラス指定), virtual指定子
+  * 未対応: friend宣言, range-based for
 
 * 次回: 2017/01/20 16:00
 
