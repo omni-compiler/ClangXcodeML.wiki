@@ -12,7 +12,7 @@ XcodeML/C++文書に現れる全てのname要素はnns属性をもつ。nns属�
   <className nns="Q0">string</className>
 </nestedNameSpecifier>
 ```
-という要素を出しておく。
+という要素を出しておく。 fullName属性は廃止する。
 
 # 文面
 ## nnsTable要素とnested name specifier定義要素
