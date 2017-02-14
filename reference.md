@@ -182,9 +182,13 @@ extern LRI& lrlri;
 ## 変数以外の参照について
 
 ここまでに書かれた方針は、そのまま「返り値が参照となる関数の呼び出し」のような式が出現したときも適用できる。例えば
+
 > int &f();
-のような関数 f の返り値の型は <pointerType is_lvalue_refence="1"> の形で表現し、
+
+のような関数 f の返り値の型は `<pointerType is_lvalue_refence="1"/>` の形で表現し、
+
 > f() = 1;
+
 という式は
 ```
 <assignExpr>
