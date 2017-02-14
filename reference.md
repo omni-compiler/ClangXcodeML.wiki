@@ -3,19 +3,20 @@
 ## 参照型
 参照型はpointerTypeによって表現する。pointerTypeに非必須属性として `is_lvalue_reference`, `is_rvalue_reference` 属性を追加する。これらはそれぞれ右辺値参照であるか、左辺値参照であるかを表現する。文面の案を次に示す。
 
-> 3.5 pointerType要素
+> # 3.5 pointerType要素
 > pointerType要素はポインター型またはリファレンス型を表現する。
->
+>```
 >  <pointerType/>
->
-> 属性(必須): type, ref
-> 属性(optional): is_lvalue_reference, is_rvalue_reference, データ型定義要素属性
+>```
+> + 属性(必須): type, ref
+> + 属性(optional): is_lvalue_reference, is_rvalue_reference, データ型定義要素属性
 >
 > 以下の属性をもつ。
 > + type - この型に与えられたデータ型識別名
 > + ref - このポインターまたはリファレンスが参照する静的型のデータ型識別名
 > + is_lvalue_reference - この型がlvalueリファレンス型であるかどうか
 > + is_rvalue_reference - この型がrvalueリファレンス型であるかどうか
+>
 > is_lvalue_reference, is_rvalue_referenceの属性値には、真を意味する1とtrue, 偽を意味する0とfalseが許される。属性が省略されたとき、偽を意味する(3.3)。
 
 ### Rationale
@@ -37,15 +38,15 @@ lri = 100; // (*1)
 ```
 のように表現する。文面案を次に示す。
 
-> 7.3 pointerRef要素
+> # 7.3 pointerRef要素
 > ポインターまたはリファレンスによる間接参照を表現する。
->
+>```
 >  <poninterRef>
 >    式の参照
 >  </pointerRef>
->
-> 属性(必須): type
-> 属性(optional): is_reference
+>```
+> + 属性(必須): type
+> + 属性(optional): is_reference
 
 ### Rationale
 参照型をpointerType要素で表すので、ポインター型の変数との一貫性をとった。ポインター型変数を使って上記のプログラム片に対応するものを書くと、
