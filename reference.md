@@ -32,7 +32,7 @@ lri = 100; // (*1)
 ```
 <assignExpr>
 	<pointerRef is_lvalue_reference="1">
-		<Var type="ref_to_int">lri</Vaar>
+		<Var type="ref_to_int">lri</Var>
 	</pointerRef>
 	<intConstant type="int">100</intConstant>
 </assignExpr>
@@ -42,7 +42,7 @@ lri = 100; // (*1)
 > # 7.3 pointerRef要素
 > ポインターまたはリファレンスによる間接参照を表現する。
 >```
->  <poninterRef>
+>  <pointerRef>
 >    式の参照
 >  </pointerRef>
 >```
@@ -59,7 +59,7 @@ int *pi = &i;
 ```
 <assignExpr>
 	<pointerRef>
-		<Var type="ptr_to_int">pi</Vaar>
+		<Var type="ptr_to_int">pi</Var>
 	</pointerRef>
 	<intConstant type="int">100</intConstant>
 </assignExpr>
@@ -82,7 +82,7 @@ void func(const double & lrcd) {
 		<basicType type="const_double" is_const="1" name=double"/>
 		<pointerType is_lvalue_reference="1" type="ref_to_const_double" ref="const_double" />
 		<pointerType is_lvalue_reference="1" type="ref_to_int" ref="int" />
-		<functionType type="fun_from_ref_to_const_double_to_void" retrun_type="void">
+		<functionType type="fun_from_ref_to_const_double_to_void" return_type="void">
 			<params>
 				<name type="ref_to_const_double">lrcd</name>
 			</params>
