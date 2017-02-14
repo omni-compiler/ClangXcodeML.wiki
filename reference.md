@@ -20,6 +20,7 @@
 > is_lvalue_reference, is_rvalue_referenceの属性値には、真を意味する1とtrue, 偽を意味する0とfalseが許される。属性が省略されたとき、偽を意味する(3.3)。
 
 ### Rationale
+ポインターを表現するXcodeML要素を用いて参照を(一貫して)表現すると、Cに対応するXcodeML処理系は変更なしに参照を使ったプログラムを処理することができる。
 
 ## 参照型の変数
 プログラム中に現れる参照型変数の使用は、is_lvalue_reference属性またはis_rvalue_refernce型が真であるようなpointerRef要素で表現する。すなわち、
