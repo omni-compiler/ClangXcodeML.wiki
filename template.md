@@ -52,6 +52,72 @@ templateDefinition(仮名)要素内に localTypeTable 要素を持たせ、そ�
 これらの問題は、 template に限らず、入れ子のクラスやローカルクラスについても同様の問題があるため、
 それらも統一的に扱うものとして考えればすっきりした設計になると考えられる。
 
+### プログラムの例
+```
+template<typename T, int n>
+class A {
+  public:
+    A(const T&);
+    T::elem_type elem();
+  private:
+    T t;
+    int i;
+};
+```
+```
+<templateClassDefinition>
+  <localNnsTable>
+    <nestedNameSpecifier nns="Q0">
+      <typeName kind="param">T</typeName>
+    </nestedNameSpecifier>
+  </localNnsTable>
+  <localTypeTable>
+    <templateParamType name="T0" />
+    <basicType is_const="true" type="T0" name="const_T0" />
+    <pointerType is_lvalue_reference="true" ref="const_T0" name="ref_to_const_T0" />
+    <childType nns="Q0" name="T0__elem_type">elem_type</childType>
+    <functionType name="ctor_of_classA">
+      <params>
+        <id type="ref_to_const_T0"/>
+      </params>
+    </functionType>
+    <functionType name="fun_to_T0__elem_type" return_type="T0__elem_type">
+      <params />
+    </functionType>
+    <classType name="classA">
+      <symbols>
+        <id type="ctor_of_classA">
+          <name>A</name>
+        </id>
+        <id type="fun_to_T0__elem_type">
+          <name>elem</name>
+        </id>
+        <id type="T0">
+          <name>t</name>
+        </id>
+        <id type="int">
+          <name>i</name>
+        </id>
+      </symbols>
+      <declarations>
+        <!-- ... -->
+      </declarations>
+    </classType>
+  </localTypeTable>
+  <params>
+    <id kind="type_param" name="T0">
+      <name>T</name>
+    </id>
+    <id kind="nontype_param" type="int">
+      <name>n</name>
+    </id>
+  </params>
+  <declaration>
+    <classDecl type="classA"/>
+  </declaration>
+</templateClassDefinition>
+```
+
 ## すでに分かっている注意事項
 * template の完全特殊化をおこなうと、その定義はリンク時に唯一でなければならない（内容が一致しているものが複数あってもよい、という意味での ODR 例外をうけることがなくなるので、本当の意味で唯一でなければならない）という問題が発生する。
   →これは、 gcc (clang にもある) の attribute の weak 属性をつけることで解消される。
