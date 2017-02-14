@@ -38,7 +38,14 @@ lri = 100; // (*1)
 のように表現する。文面案を次に示す。
 
 > 7.3 pointerRef要素
-式の
+> ポインターまたはリファレンスによる間接参照を表現する。
+>
+>  <poninterRef>
+>    式の参照
+>  </pointerRef>
+>
+> 属性(必須): type
+> 属性(optional): is_reference
 
 ### Rationale
 参照型をpointerType要素で表すので、ポインター型の変数との一貫性をとった。ポインター型変数を使って上記のプログラム片に対応するものを書くと、
@@ -119,7 +126,7 @@ void func(const double & lrcd) {
 						</varDecl>
 						<exprStatement>
 							<assignExpr>
-								<pointerRef is_lvalue_reference="1">
+								<pointerRef is_reference="1">
 									<Var type="ref_to_int">lri</Vaar>
 								</pointerRef>
 								<intConstant type="int">100</intConstant>
