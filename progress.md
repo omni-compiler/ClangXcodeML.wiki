@@ -1,3 +1,20 @@
+# CXXtoXMLの改善 (2017/02/15)
+## 型情報の補完
+作業ブランチは[hnagamin-20170208-clangastwalker](https://github.com/omni-compiler/ClangXcodeML/tree/hnagamin-20170208-clangastwalker)。
+逆変換(XcodeML -> C++,XcodeMLtoCXX)を行うには名前と型の対応関係を知っている必要があるが、一部の型について対応関係がCXXtoXMLの出力するXMLに含まれていなかったためこれを修正した。
+
+## XSLTの強化
+CXXtoXMLの出力するXML文書をXSLTでXcodeML文書に変換している([/CXXtoXML/src/XSLTs/](https://github.com/omni-compiler/ClangXcodeML/tree/hnagamin-20170208-clangastwalker/CXXtoXML/src/XSLTs))。このXSLTに処理を追加した。
+
+## -dump-typemapオプションの追加
+型とデータ型識別名の対応関係を出力するオプションを追加した([#45](https://github.com/omni-compiler/ClangXcodeML/pull/45))。
+```
+$ ./CXXtoXML -dump-typeTable sample.cpp --
+Pointer0: int *
+Function0: int (int)
+int: int
+```
+
 # CXXtoXMLの改善 (2017/02/09)
 先週議論した文字列リテラルの問題
 
