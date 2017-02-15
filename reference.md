@@ -58,7 +58,7 @@ int *pi = &i;
 となる。(*2)はXcodeMLにおいて
 ```
 <assignExpr>
-	<pointerRef>
+	<pointerRef is_lvalue_reference="1">
 		<Var type="ptr_to_int">pi</Var>
 	</pointerRef>
 	<intConstant type="int">100</intConstant>
