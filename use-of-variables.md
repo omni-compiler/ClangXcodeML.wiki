@@ -109,7 +109,11 @@ void f() {
 addrOfExprはXcodeML/C++ V1.0J以降でも(未定義で)使われている。
 
 ## 構造体まわりの現在のC\_Frontの変換仕様について
-関係しそうなので引用
+関係しそうなので引用。
+
+以下の表のうち、「C言語表現」で `&` がついているものは全て addrOfExpr を使って表現した方が直交性が高くなり、
+また「配列のアドレス」と「配列の要素のアドレス」を区別できない問題も解決できるので、
+addrOfExpr を仕様に追加することを強く提案する。
 
 > 要検討:構造体まわりの現在のC\_Frontの変換仕様について 
 >
@@ -123,7 +127,7 @@ addrOfExprはXcodeML/C++ V1.0J以降でも(未定義で)使われている。
 > |           |                         |           |    ** `varAddr s`            |
 > | `a`       | * `arrayAddr a`         | `s.a`     | * `memberArrayRef a`         |
 > |           |                         |           |    ** `varAddr s`            |
-> | `&a`      | * `arrayAddr a`         | `s.a`     | * `memberArrayAddr a`        |    
+> | `&a`      | * `arrayAddr a`         | `&s.a`    | * `memberArrayAddr a`        |    
 > |           |                         |           |    ** `varAddr s`            |
 > | `a[i]`    | * `arrayRef`            | `s.a[i]`  | * `pointerRef`               |
 > |           |    ** `arrayAddr a`     |           |    ** `plusExpr`             |
