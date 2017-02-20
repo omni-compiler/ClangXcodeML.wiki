@@ -117,23 +117,23 @@ addrOfExprはXcodeML/C++ V1.0J以降でも(未定義で)使われている。
 >
 > | C言語表現  | XcodeML表現             | C言語表現  | XcodeML表現                   |
 > |-----------|-------------------------|-----------|------------------------------|
-> | `v`       | - `Var v`               | `s.v`     | - `memberRef v`              |
-> |           |                         |           |     * `varAddr s`            |
-> | `&v`      | - `varAddr v`           | `&s.v`    | - `memberAddr v`             |
-> |           |                         |           |     * `varAddr s`            |
-> | `a`       | - `arrayAddr a`         | `s.a`     | - `memberArrayRef a`         |
-> |           |                         |           |     * `varAddr s`            |
-> | `&a`      | - `arrayAddr a`         | `s.a`     | - `memberArrayAddr a`        |    
-> |           |                         |           |     * `varAddr s`            |
-> | `a[i]`    | - `arrayRef`            | `s.a[i]`  | - `pointerRef`               |
-> |           |     * `arrayAddr a`     |           |     * `plusExpr`             |
-> |           |     * `Var i`           |           |         + `memberArrayRef a` | 
-> |           |                         |           |             - `varAddr s`    |    
-> |           |                         |           |         + `Var i`            |
-> | `&a[i]`   | - `addrOfExpr`          | `&s.a[i]` | - `plusExpr`                 |
-> |           |     * `arrayRef`        |           |     * `memberArrayRef a`     |    
-> |           |         + `arrayAddr a` |           |         + `varAddr s`        |    
-> |           |         + `Var i`       |           |     * `Var i`                |
+> | `v`       | * `Var v`               | `s.v`     | * `memberRef v`              |
+> |           |                         |           |    ** `varAddr s`            |
+> | `&v`      | * `varAddr v`           | `&s.v`    | * `memberAddr v`             |
+> |           |                         |           |    ** `varAddr s`            |
+> | `a`       | * `arrayAddr a`         | `s.a`     | * `memberArrayRef a`         |
+> |           |                         |           |    ** `varAddr s`            |
+> | `&a`      | * `arrayAddr a`         | `s.a`     | * `memberArrayAddr a`        |    
+> |           |                         |           |    ** `varAddr s`            |
+> | `a[i]`    | * `arrayRef`            | `s.a[i]`  | * `pointerRef`               |
+> |           |    ** `arrayAddr a`     |           |    ** `plusExpr`             |
+> |           |    ** `Var i`           |           |       *** `memberArrayRef a` | 
+> |           |                         |           |          **** `varAddr s`    |    
+> |           |                         |           |       *** `Var i`            |
+> | `&a[i]`   | * `addrOfExpr`          | `&s.a[i]` | * `plusExpr`                 |
+> |           |    ** `arrayRef`        |           |    ** `memberArrayRef a`     |    
+> |           |       *** `arrayAddr a` |           |       *** `varAddr s`        |    
+> |           |       *** `Var i`       |           |    ** `Var i`                |
 
 (メンバの参照の要素(C++拡張) {#sec:expr.member})
 
