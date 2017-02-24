@@ -1,3 +1,16 @@
+# XcodeMLtoCXXの改善 (2017/02/24)
+C++プログラムを出力するときの仕組みを改善した([#47](https://github.com/omni-compiler/ClangXcodeML/pull/47), [#53](https://github.com/omni-compiler/ClangXcodeML/pull/53))。従来はアドホックにインデントの調整を行っていたが、これにより自動的に調整されるようになった。
+
+# XcodeML/C++の新しい仕様 (2017/02/24)
+## 提案済
+* [#50](https://github.com/omni-compiler/ClangXcodeML/pull/50) 演算子オーバーロードに関するいくつかの記述を削除 
+* [#51](https://github.com/omni-compiler/ClangXcodeML/pull/51) 標準(型)変換を表現する `<implicitCastExpr>`要素を追加
+* [#54](https://github.com/omni-compiler/ClangXcodeML/pull/54) `<pointerType>`などの要素を使ってリファレンスを表現する
+
+## 作業中
+* [#55](https://github.com/omni-compiler/ClangXcodeML/pull/55) `nns`属性の定義
+* [#56](https://github.com/omni-compiler/ClangXcodeML/pull/56) リファレンス型を表現する`<referenceType>`要素の追加
+
 # CXXtoXMLの改善 (2017/02/15)
 ## 型情報の補完
 作業ブランチは[hnagamin-20170208-clangastwalker](https://github.com/omni-compiler/ClangXcodeML/tree/hnagamin-20170208-clangastwalker)。
