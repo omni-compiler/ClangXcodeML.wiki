@@ -1,3 +1,14 @@
+# CXXtoXMLの改善 (2017/03/02)
+[#57](https://github.com/omni-compiler/ClangXcodeML/pull/57), [#58](https://github.com/omni-compiler/ClangXcodeML/pull/58)
+* リファレンス型の元になる型を登録していなかったので登録するようにした
+* XMLを吐く際にリンケージや言語リンケージについての情報を出すようにした
+* XSLTを追加した
+  * member要素
+  * intConstant要素(文字リテラル)
+  * Var要素
+  * varDecl要素
+* CXXtoXML用のテスト環境を整備した
+
 # XcodeMLtoCXXの改善 (2017/02/24)
 C++プログラムを出力するときの仕組みを改善した([#47](https://github.com/omni-compiler/ClangXcodeML/pull/47), [#53](https://github.com/omni-compiler/ClangXcodeML/pull/53))。従来はアドホックにインデントの調整を行っていたが、これにより自動的に調整されるようになった。
 
