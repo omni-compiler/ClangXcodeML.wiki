@@ -23,13 +23,14 @@
 ## 提案済
 * [#55](https://github.com/omni-compiler/ClangXcodeML/pull/55)
   NNS定義要素の追加
-* [#61](https://github.com/omni-compiler/ClangXcodeML/pull/61)
-  class要素で派生と継承を表現する方法について明記
 
-## 作業中
 * [#60](https://github.com/omni-compiler/ClangXcodeML/pull/60)
   class要素をclassType要素に名称変更
 
+
+## 作業中
+* [#61](https://github.com/omni-compiler/ClangXcodeML/pull/61)
+  class要素で派生と継承を表現する方法について明記
 
 # CXXtoXMLの改善 (2017/03/02)
 [#57](https://github.com/omni-compiler/ClangXcodeML/pull/57), [#58](https://github.com/omni-compiler/ClangXcodeML/pull/58)
