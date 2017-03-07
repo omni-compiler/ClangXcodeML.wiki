@@ -1,3 +1,33 @@
+# CXXtoXML, XcodeMLtoCXXの改善 (2017/03/07)
+## マージ済み
+[#59](https://github.com/omni-compiler/ClangXcodeML/pull/59)
+* 正変換の際に *必要に応じて* 型情報を登録するようにした
+* localTypeTableの出力に対応できるよう型情報テーブルの構造を変えた(スタックにした)
+* -dump-typemapオプションが実装不可能になったため削除した。
+  ただし型情報の登録漏れに起因するエラーが出ることはもうないのでいまやこのオプションは不要である。
+
+## 作業中
+[hnagamin-20170306-stringtree](https://github.com/omni-compiler/ClangXcodeML/tree/hnagamin-20170306-stringtree)
+* 逆変換
+  * 従来XMLを読みながら文字列を吐いていたが、一度ASTに近い木を構築してから出力するようにしている
+  * クラス型を表現するオブジェクトの構造を変え、friend宣言などメンバー変数宣言以外の要素にも対応できるようにしている
+* 正変換
+  * globalSymbols/symbols要素にもっと多くの名前を出力するようにしている
+    * friend宣言中で定義された関数名
+    * (普通の、およびネストされた)クラスの名前
+    * `extern "C"`ブロック中で宣言された名前
+  * globalSymbols要素に不適切な要素が出ていたので修正
+
+# 仕様の提案(2017/03/07)
+[#55](https://github.com/omni-compiler/ClangXcodeML/pull/55)
+NNS定義要素の追加
+
+[#60](https://github.com/omni-compiler/ClangXcodeML/pull/60)
+class要素をclassType要素に名称変更
+
+[#61](https://github.com/omni-compiler/ClangXcodeML/pull/61)
+class要素で派生と継承を表現する方法について明記
+
 # CXXtoXMLの改善 (2017/03/02)
 [#57](https://github.com/omni-compiler/ClangXcodeML/pull/57), [#58](https://github.com/omni-compiler/ClangXcodeML/pull/58)
 * リファレンス型の元になる型を登録していなかったので登録するようにした
