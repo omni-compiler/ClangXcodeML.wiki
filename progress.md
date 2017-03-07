@@ -27,6 +27,8 @@
 * [#60](https://github.com/omni-compiler/ClangXcodeML/pull/60)
   class要素をclassType要素に名称変更
 
+* [#54](https://github.com/omni-compiler/ClangXcodeML/pull/54)
+  先週から引き続きopen。conversationsにコメントを追加
 
 ## 作業中
 * [#61](https://github.com/omni-compiler/ClangXcodeML/pull/61)
