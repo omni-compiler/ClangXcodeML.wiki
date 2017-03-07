@@ -1,5 +1,5 @@
 # CXXtoXML, XcodeMLtoCXXの改善 (2017/03/07)
-## マージ済み
+## マージ済
 [#59](https://github.com/omni-compiler/ClangXcodeML/pull/59)
 * 正変換の際に *必要に応じて* 型情報を登録するようにした
 * localTypeTableの出力に対応できるよう型情報テーブルの構造を変えた(スタックにした)
@@ -19,14 +19,17 @@
   * globalSymbols要素に不適切な要素が出ていたので修正
 
 # 仕様の提案(2017/03/07)
-[#55](https://github.com/omni-compiler/ClangXcodeML/pull/55)
-NNS定義要素の追加
 
-[#60](https://github.com/omni-compiler/ClangXcodeML/pull/60)
-class要素をclassType要素に名称変更
+## 提案済
+* [#55](https://github.com/omni-compiler/ClangXcodeML/pull/55)
+  NNS定義要素の追加
+* [#61](https://github.com/omni-compiler/ClangXcodeML/pull/61)
+  class要素で派生と継承を表現する方法について明記
 
-[#61](https://github.com/omni-compiler/ClangXcodeML/pull/61)
-class要素で派生と継承を表現する方法について明記
+## 作業中
+* [#60](https://github.com/omni-compiler/ClangXcodeML/pull/60)
+  class要素をclassType要素に名称変更
+
 
 # CXXtoXMLの改善 (2017/03/02)
 [#57](https://github.com/omni-compiler/ClangXcodeML/pull/57), [#58](https://github.com/omni-compiler/ClangXcodeML/pull/58)
