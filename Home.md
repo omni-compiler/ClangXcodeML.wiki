@@ -8,8 +8,9 @@
 [[meeting-minutes]] のページにあります。
 
 # 仕様書等
-* 仕様書（執筆作業中）: https://docs.google.com/document/d/11GnZwwGS72cLGinPaBgV0YFS_QHG2ByC4RFtra_wI-k
-* 仕様書（旧版、閲覧用）: https://docs.google.com/document/d/1TON6jjAPf7eXAVmdLlUSS1fEBpasY1QnXERIHTFTNxc
+* 仕様書（執筆作業中）： https://github.com/omni-compiler/ClangXcodeML/blob/master/docs/XcodeML_CXX.md
+* 仕様書・旧版: https://docs.google.com/document/d/11GnZwwGS72cLGinPaBgV0YFS_QHG2ByC4RFtra_wI-k
+* 仕様書さらに旧版: https://docs.google.com/document/d/1TON6jjAPf7eXAVmdLlUSS1fEBpasY1QnXERIHTFTNxc
 * 実装状況
   * C++言語機能別チェックリスト： https://docs.google.com/spreadsheets/d/1kb-X9b-w5b4kvUL59yb7H5PS-NY-RmEpfZBx5ukvOEw
   * XcodeML/C++要素別チェックリスト [[Implementation-status]]
@@ -18,3 +19,7 @@
 * C++の参照について [[reference]]
 * C++のtemplateについて [[template]]
 * C++のnested name specifierについて [[nnsTable]]
+
+# 参考文献
+* http://eel.is/c++draft/
+* https://github.com/EzoeRyou/cpp-book
