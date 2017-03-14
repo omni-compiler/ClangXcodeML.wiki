@@ -2,6 +2,7 @@
 
 # 進捗状況
 [[progress]] のページに書いてあります。
+また、 CppTest のテスト状況は https://docs.google.com/spreadsheets/d/1hg9l-V5XJHkf_FFg8qoLe5qc4r3NZYyv8FcYliC3tpc にあります。
 
 # 議事録
 [[meeting-minutes]] のページにあります。
