@@ -2,7 +2,7 @@
 * nnsTableを正変換・逆変換で扱うようにした
 * 同名関数の定義に対応した
 * 非スカラー型のcv-qualifierが正変換で扱えていなかったので修正した
-* テスト環境を整えた(/tests/)
+* テスト環境を整えた([/tests/CCTest/](https://github.com/omni-compiler/ClangXcodeML/tree/master/tests/CCTest))
 * 以下の文法に正変換・逆変換で対応した
   * コンストラクター・デストラクターの宣言
   * 前置・後置インクリメント・デクリメント
