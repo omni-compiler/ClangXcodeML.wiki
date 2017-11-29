@@ -1,12 +1,5 @@
 # Welcome to the ClangXcodeML wiki!
 
-# 進捗状況
-[[progress]] のページに書いてあります。
-また、 CppTest のテスト状況は https://docs.google.com/spreadsheets/d/1hg9l-V5XJHkf_FFg8qoLe5qc4r3NZYyv8FcYliC3tpc にあります。
-
-# 議事録
-[[meeting-minutes]] のページにあります。
-
 # 仕様書等
 * ClangXML のドキュメント（ゆるい仕様書）: https://github.com/omni-compiler/ClangXcodeML/blob/master/docs/ClangXML.md
 
@@ -22,6 +15,9 @@
 * C++の参照について [[reference]]
 * C++のtemplateについて [[template]]
 * C++のnested name specifierについて [[nnsTable]]
+* 昔の進捗状況 [[progress]]
+* 昔の CppTest のテスト状況: https://docs.google.com/spreadsheets/d/1hg9l-V5XJHkf_FFg8qoLe5qc4r3NZYyv8FcYliC3tpc
+* 昔の議事録 [[meeting-minutes]]
 
 # 参考文献
 * http://eel.is/c++draft/
