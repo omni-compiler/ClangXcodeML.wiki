@@ -1,3 +1,28 @@
+# 進捗状況 (2019/12/10)
+## LLVM9.0へのアップデート
+* getLocStart()が代わっている。
+ * getBeginLoc();へリネーム
+* BeginSourceFileActionの引数からファイル引数が消えている。
+ * getCurrentFile()を呼ぶ
+* PrintStackTraceOnErrorSignalの引数が代わってる。
+ * Argv[0]を渡した
+* Type::型がllvm::とclang::の両方があり曖昧だった。
+ * 関数の最初でusing節で指定する。
+* child_range型の実装が違ってる。 LLVM3.0のときから大きく変わっている。
+ * range based forに実装を変えた。
+* ケースを尽くしていない。
+ * default:節の追加
+* clang::NamespaceDeclへのllvm::castの呼び出しの際、参照にしないと、デフォルトのコピーコンストラクタがdeleteされているため動かない。
+* OptionParserの呼び出しでNULLポインタを踏む。
+ * OptionsParserの定義と同じコンパイル単位にカテゴリ定義が無いとだめ。
+## CXXtoXMLとCXXtoXcodeMLの違い
+* CXXtoXMLではPreと、Postの2つのトラバースコードがある。Post側ではほとんど何もしていないが、最後にDeclだけは名前空間処理を行っている。
+* 戻り値により再帰下降パースの降り方が変わるので、そこを見る必要がある。
+* CXXtoXML側ではトラバース処理を自分で行っているのでfor節の戻り方でfalseを返すこのとき、CXXtoXMLではTraverseStmtは自分の子供のパースを行わずにtrueを返して、処理が続行されるがCXXtoXcodeMLではfor節の処理でfalseを返すと以降の後続処理が行われない。
+* CXXtoXMLでのXMLVisitorBaseでのothersideはXMLRAVで、内包されておりそこからみたXMLRAVはXMLVisitorBaseである。
+* とりあえず、何が起きてるかはわかり、TraverseStmtで元のCXXtoXMLのXMLVisitorBaseのコメントにある通り、VisitStmtがfalseを返したら、TraverseStmtはその場でtrueを返し、そうでなければ子ステートメントを処理するようにしてみたところ、
+Return文などが出力できているが、出力できていない項目があり、もどそうとするとうまく行かない。
+
 # CXXtoXML, XcodeMLtoCXXの改善 (2017/03/21)
 * nnsTableを正変換・逆変換で扱うようにした
 * 同名関数の定義に対応した
