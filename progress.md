@@ -1,11 +1,28 @@
+# 作業報告 (2019/12/25)
+# リポジトリ作業
+* clangxcodemlを自分のgithubのアカウントのリポジトリにforkして、そこに手元の作業をcommitしていくことにした。
+https://github.com/takawata/ClangXcodeML/tree/takawata-wip
+# 今週の作業
+* pointer_to_memberをみたところ、問題はNestedNameSpecifierが消えてしまっていることだった。
+  * TraverseDeclをオーバーライドしてるのが間違いかと思ったが、TraverseDeclは呼ばれていなかったようだ。(引数がサブクラスの物になっていてマッチしない)
+* そもそも、本来のトラバーサではVisitNestedNameSpecifier,VisitDeclarationNameInfo,VisitConstructorInitializerとかはない。
+* なので、なるべく本来の動きを変えない範囲でTraverseNestedNameSpecifierLocを変更しなければならない。
+* TraverseConstructorInitializerからは、VisitConstructorInitializerを呼んでから元の実装を呼ぶようにした。
+* TraverseNestedNameSpecifierなどをVisitNestedNameSpecifierなどをもとに実装した。
+* 現在、手元のCXXtoXMLと同じことが出来るところまでは来た。
+* テンプレート周りとC言語のコンパイルがうまく行っていないが、Clang9.0への移植の時に入ったバグのためかもしれない
+* 現状の問題は
+  * func_templ_expl_spec_and_nontempl テンプレート関数の中身の記述が無い。
+  * func_templ_partial_spec.dst.txt テンプレート関数の中身の記述が無い。
+  * hello_world_c.dst.txt: main関数の定義に余計な属性がついている。
+* これは手元のClang9.0に移植したCXXtoXML側でも同じ
 # 作業報告 (2019/12/17)
 * 先週の時点でうまく動いていなかったのは子ステートメントではなく子要素すべてををダンプする必要があるためであった、
- * llvm90ではshouldUseDataRecursionForが呼ばれない。トラバース周りは大幅に3.7から最近のもので変わっている。
+  * llvm90ではshouldUseDataRecursionForが呼ばれない。トラバース周りは大幅に3.7から最近のもので変わっている。
 * そもそも、ドキュメントによると最初っからの仕様としてVisitからTraverseを呼ぶのは間違い。(逆は良い)
 * 元々の仕様ではTraverseの最上位クラスで、ステートメントの種類ごとのTraverse(TraverseStmtからTraverseForStmt等)
 が呼ばれ、Traverseでは同じ命令クラスのWalkUpが呼ばれ、WalkUpFromから上位のWalkUpFrom(例えばWalkUpFromForStmtだったらWalkupFromStmt)と同じ命令クラスのVisitが呼ばれる。
 * 現状のVisitStmt内でのfor文の処理内容をTraverseForStmtに移すことによって、For文の中身だけを処理でき、元々のコードと同等の出力をif_else.src.cppで出すことが出来た。VisitStmt内でfalseを返している文の処理で同様にすれば動作するのではないかと考えている。
-
 * そもそも、RecursiveASTVisitorではなくASTDumpを元にするという手はある。AST jsonダンプを元にすることができそう。
 ```
 % clang -Xclang -ast-dump=json ${SRC} 
@@ -14,20 +31,20 @@
 # 進捗状況 (2019/12/10)
 ## LLVM9.0へのアップデート
 * getLocStart()が代わっている。
- * getBeginLoc();へリネーム
+  * getBeginLoc();へリネーム
 * BeginSourceFileActionの引数からファイル引数が消えている。
- * getCurrentFile()を呼ぶ
+  * getCurrentFile()を呼ぶ
 * PrintStackTraceOnErrorSignalの引数が代わってる。
- * Argv[0]を渡した
+  * Argv[0]を渡した
 * Type::型がllvm::とclang::の両方があり曖昧だった。
- * 関数の最初でusing節で指定する。
+  * 関数の最初でusing節で指定する。
 * child_range型の実装が違ってる。 LLVM3.0のときから大きく変わっている。
- * range based forに実装を変えた。
+  * range based forに実装を変えた。
 * ケースを尽くしていない。
- * default:節の追加
+  * default:節の追加
 * clang::NamespaceDeclへのllvm::castの呼び出しの際、参照にしないと、デフォルトのコピーコンストラクタがdeleteされているため動かない。
 * OptionParserの呼び出しでNULLポインタを踏む。
- * OptionsParserの定義と同じコンパイル単位にカテゴリ定義が無いとだめ。
+  * OptionsParserの定義と同じコンパイル単位にカテゴリ定義が無いとだめ。
 ## CXXtoXMLとCXXtoXcodeMLの違い
 * CXXtoXMLではPreと、Postの2つのトラバースコードがある。Post側ではほとんど何もしていないが、最後にDeclだけは名前空間処理を行っている。
 * 戻り値により再帰下降パースの降り方が変わるので、そこを見る必要がある。
